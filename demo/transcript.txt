@@ -1,0 +1,54 @@
+Weightshift 2.0 | English demo and pitch
+Synthetic narration. Timestamps indicate the start of each scene.
+
+00:00  All 91 pairs match. Would you ship this validator update?
+
+00:04  Look at miners one and seven. I swapped their weights in this test.
+
+00:08  The submitted list and the simulated readback share the same mistake.
+
+00:12  Weightshift checks who gets each Bittensor weight before you sign.
+
+00:16  Keep the output exactly as it was. Switch to a reference saved before the swap.
+
+00:21  Blocked. Miner one should get 37. It got 1,083.
+
+00:26  Restore just those two pairs. The same reference now passes.
+
+00:30  Could this happen in real code? We replayed three versions of Leadpoet.
+
+00:35  On our test input, the gateway pairs miner five's weight with miner zero.
+
+00:39  The first fix removes zeros. One tiny positive score still rounds to zero.
+
+00:45  That leaves four IDs and only three weights.
+
+00:48  The final fix keeps the surviving pairs together. All three match.
+
+00:52  Now we build a call with the official SDK and simulated chain settings.
+
+00:57  The call passes. But our test gateway sorted the IDs alone.
+
+01:02  In this test, Weightshift blocks the release until both outputs match.
+
+01:06  What about a live network? Here are two read-only snapshots from subnet 93.
+
+01:11  Ten blocks later, pending commitments rise from three to four.
+
+01:15  The public weights still match. Has the new vote appeared?
+
+01:19  Ask for a recent update. The answer is unknown. A required check would hold the release.
+
+01:24  We tested 268 injected swaps and shifts. Every one was blocked.
+
+01:30  A strict handwritten check caught them too. Keep that test.
+
+01:33  Weightshift shows which output failed, who was affected, and how to replay it.
+
+01:38  Our first users would be validator teams with two output paths.
+
+01:42  We'll offer a free check on one past change, then measure whether teams use it again.
+
+01:47  Run this command offline. No wallet, no install, just Node.
+
+01:52  Before you sign, check who gets the weight.

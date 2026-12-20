@@ -1,0 +1,107 @@
+name: Weightshift release check
+description: Replay a Bittensor scoring change under workflow-owned rollout limits.
+inputs:
+  snapshot:
+    description: Workspace-relative path to a snapshot or self-contained case.
+    required: true
+  candidate:
+    description: Workspace-relative patch path. Required for a bare snapshot.
+    required: false
+    default: ''
+  policy:
+    description: Choose fixed for one sequence or all to require every order to pass.
+    default: fixed
+  moved:
+    description: Maximum percentage of modeled incentive redistributed at any step.
+    default: '5'
+  drop:
+    description: Maximum loss for an individual miner in percentage points.
+    default: '2'
+  lost:
+    description: Maximum count of disappearing miners starting at 0.1% or more.
+    default: '0'
+  order:
+    description: Replay order. Choose largest, smallest or uid.
+    default: largest
+outputs:
+  status:
+    description: PASS, BLOCK, INCONCLUSIVE or ERROR.
+    value: ${{ steps.gate.outputs.status }}
+  exit-code:
+    description: Pass is 0, blocked or inconclusive is 1 and error is 2.
+    value: ${{ steps.gate.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - id: gate
+      name: Check all rollout steps
+      shell: 'node "{0}"'
+      env:
+        WS_SNAPSHOT: ${{ inputs.snapshot }}
+        WS_CANDIDATE: ${{ inputs.candidate }}
+        WS_POLICY: ${{ inputs.policy }}
+        WS_MOVED: ${{ inputs.moved }}
+        WS_DROP: ${{ inputs.drop }}
+        WS_LOST: ${{ inputs.lost }}
+        WS_ORDER: ${{ inputs.order }}
+      run: |
+        const fs = require('node:fs')
+        const path = require('node:path')
+        const { spawnSync } = require('node:child_process')
+        const env = process.env
+
+        // Only accept regular files whose resolved paths stay in the workspace.
+        function input(root, name) {
+          if (!name || /[\x00-\x1f:]/.test(name) || path.win32.isAbsolute(name)
+              || name.split(/[\\/]/).includes('..')) throw Error()
+          const file = fs.realpathSync(path.resolve(root, name))
+          const rel = path.relative(root, file)
+          if (rel === '..' || rel.startsWith('..' + path.sep) || path.isAbsolute(rel)
+              || !fs.statSync(file).isFile()) throw Error()
+          return file
+        }
+
+        let code = 2
+        let status = 'ERROR'
+        let message = 'Choose fixed or all for the workflow policy.'
+        let report
+        try {
+          if (!['fixed', 'all'].includes(env.WS_POLICY)) throw Error()
+          const all = env.WS_POLICY === 'all'
+          message = 'Check that both file paths are relative to the workspace and resolve to files inside it.'
+          const root = fs.realpathSync(env.GITHUB_WORKSPACE)
+          const args = [path.join(env.GITHUB_ACTION_PATH, 'cli.mjs'), all ? 'orders' : 'check', input(root, env.WS_SNAPSHOT)]
+          if (env.WS_CANDIDATE) args.push('--candidate', input(root, env.WS_CANDIDATE))
+          // Always override all four settings, including a bundled custom order.
+          for (const key of ['moved', 'drop', 'lost', 'order']) {
+            args.push('--' + key + '=' + env['WS_' + key.toUpperCase()])
+          }
+          args.push('--format', 'md')
+          message = 'The CLI could not complete the check. Verify Node 22+ and the action checkout.'
+          const result = spawnSync(process.execPath, args, {
+            encoding: 'utf8', windowsHide: true, timeout: 90000, maxBuffer: 1024 * 1024
+          })
+          if (result.status === 2) message = 'The CLI rejected the input. Check the snapshot, candidate, block, mechanism and policy locally.'
+          if (result.error || ![0, 1].includes(result.status)) throw Error()
+          // The selected sequence can pass while the all-orders gate blocks.
+          const heading = all ? /^All orders · (PASS|BLOCK|INCONCLUSIVE)\r?\n/ : /^## Weightshift · (PASS|BLOCK) · SN/
+          const verdict = result.stdout.match(heading)?.[1]
+          if (!verdict || (verdict === 'PASS') !== (result.status === 0)) throw Error()
+          report = all ? result.stdout
+            .replace(heading, '## Weightshift · ' + verdict + ' · All orders\n')
+            .replace(/\nSelected order · (PASS|BLOCK)\r?\n\r?\n## Weightshift · /, '\n### Selected order · ') : result.stdout
+          status = verdict
+          code = result.status
+        } catch {
+          // Never echo raw paths, file contents or parser errors into runner commands.
+          report = '## Weightshift · ERROR\n\n' + message + '\n'
+        }
+        try {
+          fs.appendFileSync(env.GITHUB_STEP_SUMMARY, report + '\n')
+          fs.appendFileSync(env.GITHUB_OUTPUT, 'status=' + status + '\nexit-code=' + code + '\n')
+        } catch {
+          console.error('Weightshift could not write the runner summary or outputs.')
+          process.exit(2)
+        }
+        console.log(report.trimEnd())
+        process.exitCode = code

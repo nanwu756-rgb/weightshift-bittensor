@@ -1,0 +1,41 @@
+{
+  "version": 2,
+  "context": {
+    "network": "replay",
+    "netuid": 71,
+    "mechid": 0
+  },
+  "policy": {
+    "require": [
+      "gateway"
+    ],
+    "protect": []
+  },
+  "expected": {
+    "uids": [
+      5,
+      42,
+      89
+    ],
+    "weights": [
+      65535,
+      32768,
+      16384
+    ]
+  },
+  "observed": {
+    "gateway": {
+      "uids": [
+        5,
+        19,
+        42,
+        89
+      ],
+      "weights": [
+        65535,
+        32768,
+        16384
+      ]
+    }
+  }
+}

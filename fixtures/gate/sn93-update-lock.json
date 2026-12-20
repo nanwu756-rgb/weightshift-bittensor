@@ -1,0 +1,26 @@
+{
+  "context": {
+    "network": "finney",
+    "netuid": 93,
+    "mechid": 1,
+    "block": 9757060,
+    "validatorUid": 60,
+    "hash": "0x622f3a7200a05574c4b966950169e00d1c5d9649c7ce74f338c9c73c5659ac33",
+    "validatorIdentity": "a82fdd1b40320d921336528c6773dcfb4957e1a6e4694dd91aee291ae424e607",
+    "targetIdentityDigest": "aff3289527614db0ec60cd4c57c8a33059d07c7c07dccf72a7a802831e0ad44d"
+  },
+  "policy": {
+    "require": [
+      "chain"
+    ],
+    "requireUpdateSince": 9757051
+  },
+  "expected": {
+    "uids": [
+      157
+    ],
+    "weights": [
+      65535
+    ]
+  }
+}

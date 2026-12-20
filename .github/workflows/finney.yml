@@ -1,0 +1,77 @@
+name: Verify public Finney settlement
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install the official Linux SDK and prebuilt native core
+        run: |
+          python -m pip install --only-binary=bittensor-core -r requirements-live.txt
+          python -m pip check
+      - name: Verify the reviewed Leadpoet, Lium and GM sources
+        run: |
+          python tools/upstream_lead.py --check-sources
+          python tools/trial_lead.py
+          python tools/trial_floor.py --fetch
+          python tools/trial_blockmachine.py --check-sources
+      - name: Check Ledgerline testnet evidence and the SDK adapter
+        run: |
+          python tools/holdout.py --check-sources
+          python tools/trial_ledger.py --check-sources
+          python tools/regression_sdk.py
+          python examples/compare.py
+          python examples/capture_v11.py --out captures
+          python -c "import json,pathlib; names=['bad.json','fixed.json']; a,b=[pathlib.Path(p) for p in ['captures','fixtures/capture']]; assert all(json.loads((a/n).read_text())==json.loads((b/n).read_text()) for n in names)"
+          python -B -m unittest discover -s tests -p 'test_*.py'
+          node gate.mjs captures/fixed.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Read finalized rows and both SN93 mechanisms with the stock SDK
+        run: |
+          python tools/observe.py --verify fixtures/observations/*.json
+          python tools/observe.py --netuid 51 --mechid 0 --uid 3 --block 9756416 --out row51.json
+          node gate.mjs fixtures/gate/sn51-baseline.json --observation row51.json >> "$GITHUB_STEP_SUMMARY"
+          python tools/observe.py --netuid 93 --mechid 1 --uid 60 --block 9757060 --out row93.json
+          node gate.mjs fixtures/gate/finney-baseline.json --observation row93.json >> "$GITHUB_STEP_SUMMARY"
+          python tools/observe.py --netuid 51 --mechid 0 --uid 3 --out latest.json
+      - name: Check the strict update policy against the live SN93 archive read
+        uses: ./gate
+        continue-on-error: true
+        id: strict
+        with:
+          packet: fixtures/gate/finney-baseline.json
+          lock: fixtures/gate/sn93-update-lock.json
+          observation: row93.json
+      - name: Check that a row match cannot confirm pending commitments
+        shell: bash
+        env:
+          RESULT: ${{ steps.strict.outcome }}-${{ steps.strict.outputs.status }}-${{ steps.strict.outputs.exit-code }}-${{ steps.strict.outputs.reason }}
+        run: |
+          test "$RESULT" = failure-UNKNOWN-3-PENDING_COMMITS
+          node tools/judge.mjs --live-summary latest.json row93.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Re-read SN51 and reproduce both single-validator verdicts
+        run: python examples/mainnet.py
+      - name: Re-read SN8 and SN64 and compare their official SDK outputs
+        run: |
+          python tools/live.py 8 --verify fixtures/finney-8-9756459.json
+          python tools/live.py 64 --verify fixtures/finney-64-9756403.json
+      - name: Check historical voter identity and observed SN51 emissions
+        run: |
+          python tools/history.py --verify --out historical.json
+          python tools/lium.py --verify-chain
+          node tools/cases.mjs
+      - name: Check frozen measurements and single-validator regression
+        run: |
+          node tools/audit.mjs
+          node --test tests/settled.test.mjs tests/topk.test.mjs

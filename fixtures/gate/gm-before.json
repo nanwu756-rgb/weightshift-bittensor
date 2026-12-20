@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "context": {
+    "network": "replay",
+    "netuid": null,
+    "mechid": 0
+  },
+  "policy": {
+    "require": [
+      "budget"
+    ],
+    "protect": [
+      7
+    ]
+  },
+  "expected": {
+    "uids": [
+      7,
+      99
+    ],
+    "weights": [
+      1,
+      65534
+    ]
+  },
+  "observed": {
+    "budget": {
+      "uids": [
+        99
+      ],
+      "weights": [
+        65535
+      ]
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "project": "Leadpoet",
+  "netuid": 71,
+  "source": "https://github.com/leadpoet/leadpoet/commit/2e2dc713e06f57a92dae181aa2abb53da47f6e79",
+  "scope": "Synthetic scores. Actual output is the Step 1 pair or the two arrays at rejection.",
+  "sdk": {
+    "version": "9.12.2",
+    "commit": "a67b3b7ff3995cd3d0ec7808966b373449250840"
+  },
+  "aprilParent": "7c065856b0bead531425481c9f78d61bcdf8fa52",
+  "runs": [
+    {
+      "id": "before",
+      "revision": "ddb96c31cce2aaf15e6afbd9ae4cfe145b160f45",
+      "input": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          19,
+          0.000001
+        ],
+        [
+          42,
+          0.5
+        ],
+        [
+          89,
+          0.25
+        ]
+      ],
+      "expected": {
+        "uids": [
+          5,
+          42,
+          89
+        ],
+        "weights": [
+          65535,
+          32768,
+          16384
+        ]
+      },
+      "actual": {
+        "uids": [
+          0,
+          5,
+          19
+        ],
+        "weights": [
+          65535,
+          32768,
+          16384
+        ]
+      },
+      "rejected": false
+    },
+    {
+      "id": "partial",
+      "revision": "cb02bc660024747ae0a5730dda4ec5447f3794b6",
+      "input": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          19,
+          0.000001
+        ],
+        [
+          42,
+          0.5
+        ],
+        [
+          89,
+          0.25
+        ]
+      ],
+      "expected": {
+        "uids": [
+          5,
+          42,
+          89
+        ],
+        "weights": [
+          65535,
+          32768,
+          16384
+        ]
+      },
+      "actual": {
+        "uids": [
+          5,
+          19,
+          42,
+          89
+        ],
+        "weights": [
+          65535,
+          32768,
+          16384
+        ]
+      },
+      "rejected": true
+    },
+    {
+      "id": "fixed",
+      "revision": "2e2dc713e06f57a92dae181aa2abb53da47f6e79",
+      "input": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          19,
+          0.000001
+        ],
+        [
+          42,
+          0.5
+        ],
+        [
+          89,
+          0.25
+        ]
+      ],
+      "expected": {
+        "uids": [
+          5,
+          42,
+          89
+        ],
+        "weights": [
+          65535,
+          32768,
+          16384
+        ]
+      },
+      "actual": {
+        "uids": [
+          5,
+          42,
+          89
+        ],
+        "weights": [
+          65535,
+          32768,
+          16384
+        ]
+      },
+      "rejected": false
+    }
+  ],
+  "constructed227": [
+    {
+      "id": "before",
+      "uidCount": 226,
+      "weightCount": 226,
+      "agrees": false,
+      "rejected": false
+    },
+    {
+      "id": "partial",
+      "uidCount": 227,
+      "weightCount": 226,
+      "agrees": false,
+      "rejected": true
+    },
+    {
+      "id": "fixed",
+      "uidCount": 226,
+      "weightCount": 226,
+      "agrees": true,
+      "rejected": false
+    }
+  ]
+}

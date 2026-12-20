@@ -1,0 +1,44 @@
+.fieldPage{padding-bottom:36px}
+.fieldPage .event{display:grid;grid-template-columns:1fr 1.22fr;overflow:hidden}
+.eventText,.eventChart{padding:28px 32px}
+.eventText{background:linear-gradient(130deg,#211f53,#373081);color:#fff}
+.eyebrow,.blockPair{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:540;color:#dddafb}
+.eyebrow span{display:block;width:7px;height:7px;border-radius:50%;background:#6be1ca}
+.eventText h2{font-size:25px;letter-spacing:-.6px;line-height:1.26;margin:22px 0 13px}
+.eventText p,.eventChart p,.fieldCard p,.fieldFoot p{font-size:13px;line-height:1.72;color:var(--muted)}
+.eventText p{color:#e2e0fb;max-width:56ch}
+.blockPair{margin:16px 0 21px}
+.eventText button.primary{color:#302778;background:white;padding:0 16px}
+.eventText button.primary:hover{background:#eae7ff}
+.eventChart{align-self:center}
+.eventChart .row{margin-bottom:21px}
+.compareRow{display:grid;grid-template-columns:134px 1fr 81px;align-items:center;min-height:43px;font-size:13px}
+.compareRow .link{justify-content:flex-start}
+.compareRow .measure{height:12px;border-radius:4px;background:#f0f2f8;position:relative}
+.measure::after{content:"";position:absolute;inset:-9px auto -9px 62.5%;width:0;border-left:1.5px dashed #8289aa}
+.measure i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.pass .measure i{background:#1aa98b}
+.block .measure i{background:#f27187}
+.compareRow b,.compareRow strong{font-weight:610}
+.compareRow strong{text-align:right}
+.eventChart p{font-size:12px;margin-top:16px}
+.sameScale{font-size:12px;color:var(--blue);margin-top:10px;font-weight:550}.sameScale p{margin-top:5px;font-weight:400}
+.sectionTitle{margin:26px 0 12px;display:flex;gap:10px 18px;flex-wrap:wrap;align-items:baseline}
+.fieldGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fieldCard,.fieldFoot{padding:21px 23px}
+.fieldCard{display:flex;flex-direction:column}
+.fieldTag{background:#f1efff;padding:3px 9px;color:#5443d9;border-radius:5px;font-size:12px;font-weight:600}
+.fieldCard h3{font-size:17px;letter-spacing:-.4px;margin:18px 0 6px}
+.fieldCard p{margin-bottom:18px;flex-grow:1}
+.fieldVerdict{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:13px 0 15px;font-size:12px;color:var(--muted)}
+.fieldVerdict b{font-weight:620;color:var(--ink)}
+.fieldCard .plain{padding:0;color:var(--muted);height:auto}
+.fieldFoot{margin-top:18px}.fieldFoot p{margin:8px 0 10px}
+.precision{margin:12px 0;padding:11px 14px;background:#f5f4ff;border-radius:9px}
+.precision summary{font-weight:600;font-size:13px;color:#4b42ac}
+@media(min-width:721px) and (max-width:1240px){.nav{gap:15px}.tools{gap:5px}.tools i,.tools .plain span{display:none}nav{gap:12px}}
+@media(min-width:721px) and (max-width:1060px){.tools .outline span,.tools .primary span{display:none}nav button{font-size:13px}.nav{gap:10px}nav{gap:8px}.nav .brand{font-size:19px}}
+@media(min-width:721px) and (max-width:900px){nav button svg{display:none}.tools>button{padding:0 9px}}
+@media(max-width:970px){.fieldPage .event{grid-template-columns:1fr}.eventText,.eventChart{padding:22px}.fieldCard{padding:16px}.fieldGrid{gap:10px}.fieldVerdict{flex-wrap:wrap;gap:7px}}
+@media(max-width:760px){.fieldGrid{grid-template-columns:1fr}.fieldCard{padding:18px 20px}.eventText h2{font-size:22px}.fieldFoot{padding:19px}}
+@media(max-width:520px){nav{gap:0;justify-content:space-between}nav button svg{display:none}nav button{padding:0;font-size:13px}.compareRow{grid-template-columns:106px 1fr 68px;font-size:12px}.compareRow .link{font-size:12px;gap:2px}.eventChart{padding:18px 13px}.eventChart h2{font-size:14px}.compareRow .link svg{display:none}.fieldPage .sectionTitle{gap:3px}.fieldPage .hint{font-size:11px}}

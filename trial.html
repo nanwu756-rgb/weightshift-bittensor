@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Weightshift · Private maintainer trial</title>
+<style>
+*{box-sizing:border-box}
+:root{font:16px/1.55 "Segoe UI",Arial,sans-serif;color:#172046;background:#f6f8ff}
+body{margin:0}header{background:white;border-bottom:1px solid #e0e4ef}
+header div,main,footer{width:min(1140px,92%);margin:auto}
+header div,.head,.actions,.facts,.metrics{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header div,.head{justify-content:space-between;padding:18px 0}
+header b{font-size:21px;letter-spacing:-.6px}
+header b:before{content:'W';display:inline-block;color:white;font-style:italic;background:#5145e5;padding:1px 8px;border-radius:9px;margin-right:10px}
+header span,footer,.note{font-size:14px;color:#566380}
+header span:before{content:'●';margin-right:7px;color:#00845b}
+footer{margin:40px auto 30px;border-top:1px solid #d9deea;padding-top:15px}
+.hero,.study{display:grid;align-items:start;grid-template-columns:minmax(0,1.26fr) minmax(350px,.88fr);gap:6%;padding:6vh 0 2vh}
+.study{gap:24px;padding:0;grid-template-columns:minmax(0,1fr) minmax(300px,365px)}
+.box,.row,.report{border-radius:18px;border:1px solid #d9deea;background:white;padding:28px}
+.box{box-shadow:0 8px 30px rgba(37,47,97,.035)}
+.short{max-width:730px;margin:7vh auto;padding:36px}
+h1,h2,.tag{margin:0;line-height:1.13}
+h1{font-size:clamp(36px,4.1vw,60px);letter-spacing:-.04em}
+.short h1{font-size:38px}
+h2{font-size:23px;letter-spacing:-.035em}
+p{color:#485675}
+.tag{font-weight:750;font-size:12px;letter-spacing:.11em;color:#5246d5;margin:10px 0 16px}
+.lead{font-size:19px;max-width:510px}
+.facts,.metrics{margin:24px 0 30px;gap:10px}
+.facts span,.metrics span{padding:6px 12px;font-size:14px;background:#eaeaff;color:#3833a8;border-radius:8px;font-weight:600}
+.metrics span{flex:1;min-width:115px;padding:14px}.metrics b{display:block;font-size:24px}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.comparison div{padding:15px 17px;border:1px solid #d9deea;border-radius:12px;font-size:14px}
+.comparison b{display:block;font-size:26px;font-variant-numeric:tabular-nums;margin:4px 0}
+.comparison small{display:block;font-size:14px;color:#566380}
+#interpretation{padding:12px 16px;background:#f2f2fc;border-left:3px solid #776bc5;color:#343262}
+@media(max-width:520px){.comparison{grid-template-columns:1fr}}
+button,input,select{font:inherit;padding:10px 13px;border-radius:9px;border:1px solid #bdc6d9;background:white;min-width:0;color:inherit}
+input,select{width:100%;font-size:15px}input::placeholder{color:#5e6d8b}
+button{font-weight:600;cursor:pointer}button:hover{filter:brightness(.96)}
+button.primary{color:white;background:#5245de;border-color:#5245de}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #35a2e6;outline-offset:2px}
+label{display:block;font-weight:600;font-size:14px;margin:15px 0 5px}
+label.check{display:flex;align-items:flex-start;gap:8px;font-weight:500}
+input[type=checkbox]{width:17px;min-width:17px;height:17px;accent-color:#5245de}
+.warn{color:#ad261d;font-size:14px}
+#clock{font-size:20px;min-width:78px;text-align:center;font-variant-numeric:tabular-nums}
+.task{margin-top:0}.form{position:sticky;top:12px;padding:21px}
+.row,.report{margin:12px 0;padding:16px 19px;font-size:14px}
+.report{background:#1b2145;color:white}.report b{color:#66e9cb}
+pre,.grid{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Consolas,monospace}
+.grid{display:grid;gap:4px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-top:9px}
+.grid span{background:#f3f5fb;border-radius:4px;padding:2px 6px}
+@media(max-width:840px){.study,.hero{display:block}.box{margin:24px auto;padding:18px}.form{position:static}header span{font-size:12px}.head{gap:8px}.hero{padding-top:24px}.actions{gap:8px}.grid{font-size:12px}.short h1{font-size:30px}}
+</style></head>
+<body><header><div><b>Weightshift</b><span>Offline · No upload</span></div></header>
+<main id="root"></main><footer>Protocol 1 · Synthetic u16 rows · No signing or network connection</footer>
+<noscript>JavaScript is required for local timing and review.</noscript>
+<!-- MIT License
+
+Copyright (c) 2026 Weightshift contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ -->
+<script>'use strict'
+// A file can bind a public row to an exact context, never prove its own provenance.
+// Keep these checks identical in the standalone page and CLI. verify() handles policy.
+const boundObservations = new WeakMap()
+
+// A JSON round trip deliberately loses this association. Recheck the live
+// context and arrays too, since JS callers can mutate a packet after binding.
+function observationDetails(packet) {
+  const saved = boundObservations.get(packet)
+  if (!saved) return null
+  const c = packet.context, r = packet.observed?.chain
+  if (!c || !r || Object.keys(c).length !== Object.keys(saved.context).length
+    || !Object.keys(saved.context).every(k => Object.hasOwn(c,k) && c[k] === saved.context[k])
+    || !['uids','weights'].every(k => Array.isArray(r[k]) && r[k].length === saved.row[k].length
+      && saved.row[k].every((n,i) => r[k][i] === n))) return null
+  return {...saved.details,pendingCommitBlocks:[...saved.details.pendingCommitBlocks]}
+}
+
+function bindObservation(packet, raw) {
+  const check = (ok, code) => { if (!ok) throw new Error(code) }
+  const record = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+  const int = (x, max=Number.MAX_SAFE_INTEGER, min=0) =>
+    Number.isSafeInteger(x) && x >= min && x <= max
+  const digest = x => typeof x === 'string' && /^[0-9a-f]{64}$/.test(x) && x !== '0'.repeat(64)
+  const hash = x => typeof x === 'string' && x.startsWith('0x') && digest(x.slice(2))
+  const timestamp = x => {
+    if (typeof x !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,6})?\+00:00$/.test(x)) return false
+    const seconds = x.slice(0,19)
+    const time = new Date(seconds+'Z')
+    return Number.isFinite(time.getTime()) && time.toISOString().slice(0,19)===seconds
+  }
+  const shape = (x, fields) => record(x) && Object.keys(x).length === fields.length
+    && fields.every(k => Object.hasOwn(x,k))
+  check(record(packet) && packet.version === 2 && record(packet.context)
+    && record(packet.observed), 'OBSERVATION_PACKET')
+  check(packet.observed.chain == null, 'CHAIN_ALREADY_SET')
+  const c = packet.context
+  check(shape(raw, [
+    'schema','network','genesis','block','hash','parent','specVersion','timestamp',
+    'finalizedAtRead','netuid','mechid','mechanismIndex','mechanismCount','validatorUid',
+    'validatorRegistration','validatorIdentity','metagraphActive','validatorPermit','activityCutoff',
+    'epochConsensus','commitReveal','lastUpdate','ageBlocks','pendingCommitBlocks','row',
+    'targetIdentityDigest','targetsRegisteredAfterUpdate'
+  ]) && raw.schema === 'weightshift/observation/1', 'OBSERVATION_SCHEMA')
+  check(raw.network === 'finney'
+    && raw.genesis === '0x2f0555cc76fc2840a25a6ea3b9637146806f1f44b090c175ffde2a7e5ab36c03'
+    && ['network','netuid','mechid','validatorUid','block','hash'].every(k=>c[k]===raw[k])
+    && int(raw.netuid,4095,1) && int(raw.validatorUid,65535)
+    && int(raw.mechanismCount,16,1) && int(raw.mechid,raw.mechanismCount-1)
+    && raw.mechanismIndex === raw.netuid + 4096*raw.mechid, 'OBSERVATION_SCOPE')
+  check(int(raw.block,Number.MAX_SAFE_INTEGER,2) && hash(raw.hash) && hash(raw.parent)
+    && raw.hash !== raw.parent && raw.hash !== raw.genesis && raw.parent !== raw.genesis
+    && int(raw.finalizedAtRead) && raw.finalizedAtRead > raw.block
+    && int(raw.specVersion,4294967295,1) && timestamp(raw.timestamp), 'OBSERVATION_HEADER')
+  check(int(raw.lastUpdate,raw.block) && raw.ageBlocks === raw.block - raw.lastUpdate
+    && typeof raw.commitReveal === 'boolean' && typeof raw.metagraphActive === 'boolean'
+    && typeof raw.validatorPermit === 'boolean' && int(raw.activityCutoff,65535)
+    && ['Yuma','Null'].includes(raw.epochConsensus)
+    && Array.isArray(raw.pendingCommitBlocks)
+    && raw.pendingCommitBlocks.every((b,i,a)=>int(b,raw.lastUpdate) && (!i || b>=a[i-1])),
+    'OBSERVATION_UPDATES')
+  check(int(raw.validatorRegistration,raw.block) && digest(raw.validatorIdentity)
+    && digest(raw.targetIdentityDigest), 'OBSERVATION_IDENTITY')
+  if (Object.hasOwn(c,'validatorIdentity') || Object.hasOwn(c,'targetIdentityDigest')) {
+    check(c.validatorIdentity === raw.validatorIdentity && c.targetIdentityDigest === raw.targetIdentityDigest,
+      'OBSERVATION_IDENTITY')
+  }
+  const r = raw.row
+  check(shape(r,['uids','weights']) && Array.isArray(r.uids) && Array.isArray(r.weights)
+    && int(r.uids.length,65536,1) && r.uids.length === r.weights.length
+    && new Set(r.uids).size === r.uids.length && r.uids.every(x=>int(x,65535))
+    && r.weights.every(x=>int(x,65535)) && r.weights.some(x=>x>0), 'OBSERVATION_ROW')
+  // When a current registration is newer than the update, the row alone cannot
+  // carry the old vote forward to this identity. Preserve it as diagnostic data.
+  check(raw.validatorRegistration <= raw.lastUpdate
+    && raw.pendingCommitBlocks.every(b=>b>=raw.validatorRegistration)
+    && Array.isArray(raw.targetsRegisteredAfterUpdate)
+    && raw.targetsRegisteredAfterUpdate.length===0, 'OBSERVATION_REGISTRATION')
+  const bound = {...packet,context:{...c},observed:{...packet.observed,chain:{uids:[...r.uids],weights:[...r.weights]}}}
+  boundObservations.set(bound,{
+    context:{...c},row:{uids:[...r.uids],weights:[...r.weights]},
+    details:{lastUpdate:raw.lastUpdate,ageBlocks:raw.ageBlocks,commitReveal:raw.commitReveal,
+      pendingCommitBlocks:[...raw.pendingCommitBlocks]}
+  })
+  return bound
+}
+
+// One offline verifier shared by the browser, CLI, Python adapter and GitHub Action.
+// Input order has no semantics. Never zip arrays of unequal length.
+
+
+const LIMIT = 2 * 1024 * 1024
+const EXIT = Object.freeze({PASS:0, BLOCK:1, ERROR:2, UNKNOWN:3})
+const kinds = ['budget','gateway','sdk','chain']
+const own = (x,k)=>Object.prototype.hasOwnProperty.call(x,k)
+function demand(ok,code) { if (!ok) throw new Error(code) }
+function object(x,keys,code) {
+  demand(x && typeof x==='object' && !Array.isArray(x) && Object.keys(x).every(k=>keys.includes(k)),code)
+}
+const uint=(n,limit=65535)=>Number.isSafeInteger(n)&&n>=0&&n<=limit
+function scope(x) {
+  object(x,['netuid','mechid','network','validatorUid','block','hash','validatorIdentity','targetIdentityDigest'],'CONTEXT')
+  demand(['finney','test','replay','local'].includes(x.network) && (uint(x.netuid)||x.network==='replay'&&x.netuid===null)
+    && uint(x.mechid,255), 'CONTEXT')
+  if(own(x,'validatorUid')) demand(uint(x.validatorUid),'VALIDATOR_UID')
+  if(own(x,'block')) demand(uint(x.block,Number.MAX_SAFE_INTEGER),'BLOCK_HEIGHT')
+  if(own(x,'hash')) demand(typeof x.hash==='string'&&/^0x[0-9a-f]{64}$/.test(x.hash)&&own(x,'block'),'BLOCK_HASH')
+  if(own(x,'validatorIdentity')||own(x,'targetIdentityDigest')){
+    demand(['validatorIdentity','targetIdentityDigest'].every(k=>typeof x[k]==='string'&&/^[a-f0-9]{64}$/.test(x[k]))&&own(x,'validatorUid')&&own(x,'hash'),'IDENTITY')
+  }
+  return x
+}
+function policy(x,fromLock=false) {
+  object(x,fromLock?['require','protect','requireUpdateSince']:['require','protect'],'POLICY')
+  demand(Array.isArray(x.require)&&x.require.length>0&&x.require.every(k=>kinds.includes(k))
+    && new Set(x.require).size===x.require.length,'REQUIRED_STAGES')
+  const protectedUids=own(x,'protect')?x.protect:[]
+  demand(Array.isArray(protectedUids)&&protectedUids.length<=65536&&protectedUids.every(n=>uint(n))
+    &&new Set(protectedUids).size===protectedUids.length,'PROTECTED_UIDS')
+  const spec={require:x.require, protect:protectedUids}
+  if(fromLock && own(x,'requireUpdateSince')){
+    demand(x.require.includes('chain') && uint(x.requireUpdateSince,Number.MAX_SAFE_INTEGER)
+      && x.requireUpdateSince>0,'UPDATE_POLICY')
+    spec.requireUpdateSince=x.requireUpdateSince
+  }
+  return spec
+}
+
+// LastUpdate can advance at commit time. Keep it separate from the visible
+// mapping even when the lock makes both checks mandatory.
+function updateEvidence(packet,since=null) {
+  const detail=observationDetails(packet)
+  const source=detail?'observation':packet.observed.chain==null?'missing':'row'
+  const code=since===null?'NOT_REQUIRED':
+    !detail?'NO_OBSERVATION':
+    detail.lastUpdate<since?'UPDATE_TOO_OLD':
+    detail.pendingCommitBlocks.length?'PENDING_COMMITS':
+    detail.commitReveal?'COMMIT_REVEAL':'UPDATE_RECENT'
+  const status=since===null?'NOT_REQUIRED':code==='UPDATE_RECENT'?'PASS':'UNKNOWN'
+  const limitation=!detail?'No observation was bound to this row.':
+    detail.commitReveal || detail.pendingCommitBlocks.length
+      ?'A commitment can advance LastUpdate before a public row changes. Reveal remains unproven.'
+      :'LastUpdate alone cannot identify a transaction or establish when the mode changed.'
+  return {source,since,status,code,limitation,
+    lastUpdate:detail?.lastUpdate??null,ageBlocks:detail?.ageBlocks??null,
+    commitReveal:detail?.commitReveal??null,pendingCommitBlocks:detail?.pendingCommitBlocks??null}
+}
+function row(x) {
+  object(x,['uids','weights'],'ROW')
+  demand(Array.isArray(x.uids)&&Array.isArray(x.weights)&&x.uids.length<=65536&&x.weights.length<=65536,'ARRAYS')
+  demand(x.uids.every(n=>uint(n))&&x.weights.every(n=>uint(n)),'U16_RANGE')
+  const pairs=new Map(),seen=new Set()
+  if (x.uids.length!==x.weights.length) return {problem:'LENGTH'}
+  for(let i=0;i<x.uids.length;i++) {
+    const key=x.uids[i]
+    if (seen.has(key)) return {problem:'DUPLICATE',uid:key}
+    seen.add(key)
+    pairs.set(key,x.weights[i])
+  }
+  return {pairs}
+}
+function sameContext(a,b) {
+  return Object.keys(a).length===Object.keys(b).length&&Object.keys(a).every(k=>a[k]===b[k])
+}
+// Pair equal integers by value only when both sides have a single owner.
+// Repeated amounts do not identify a unique path through a serializer.
+function compareOwners(base,actual) {
+  const group=map=>{
+    const index=new Map()
+    for(const [uid,value] of map){
+      let g=index.get(value)
+      if(!g){g=[];index.set(value,g)}
+      g.push(uid)
+    }
+    return index
+  }
+  const left=group(base),right=group(actual),moves=[]
+  let sameValues=base.size===actual.size, ambiguous=false
+  for(const [value,ids] of left){
+    const others=right.get(value)
+    if(!others||ids.length!==others.length)sameValues=false
+    if(!others||value===0)continue
+    if(ids.length===1&&others.length===1){
+      if(ids[0]!==others[0])moves.push({value,expectedUid:ids[0],observedUid:others[0]})
+    }else if(ids.some(u=>actual.get(u)!==value)||others.some(u=>base.get(u)!==value))ambiguous=true
+  }
+  moves.sort((a,b)=>b.value-a.value)
+  return {sameValues,ambiguous,moves}
+}
+function resultMap(base,actual,protect) {
+  const ids=[...new Set([...base.keys(),...actual.keys(),...protect])].sort((a,b)=>a-b)
+  const diffs=[]
+  const sum=m=>[...m.values()].reduce((a,b)=>a+b,0)
+  const sa=sum(base),sb=sum(actual)
+  let movement=0
+  for(const uid of ids){
+    const expected=base.get(uid)??0, observed=actual.get(uid)??0
+    if (sa&&sb) movement+=Math.abs(expected/sa-observed/sb)
+    const code=protect.has(uid)&&!observed?'FLOOR':expected===observed&&base.has(uid)===actual.has(uid)?null:
+      !base.has(uid)?'EXTRA_UID':!actual.has(uid)?'MISSING_UID':
+      'CHANGED'
+    if(code) diffs.push({uid,expected:base.get(uid)??null,observed:actual.get(uid)??null,code})
+  }
+  return {diffs,rowTvPercent:sa&&sb?50*movement:null}
+}
+function verify(packet,lock) {
+  object(packet,['version','context','policy','expected','observed'],'PACKET')
+  demand(packet.version===2,'VERSION')
+  const context=scope(packet.context)
+  const spec=policy(packet.policy)
+  if(lock!==undefined){
+    object(lock,['context','policy','expected'],'LOCK')
+    demand(sameContext(scope(lock.context),context),'LOCK_CONTEXT')
+    const pinned=policy(lock.policy,true)
+    spec.require=[...new Set([...pinned.require,...spec.require])]
+    spec.protect=[...new Set([...pinned.protect,...spec.protect])]
+    if(own(pinned,'requireUpdateSince'))spec.requireUpdateSince=pinned.requireUpdateSince
+    demand(own(lock,'expected'),'LOCK_EXPECTED')
+    {
+      const pin=row(lock.expected)
+      demand(!pin.problem&&pin.pairs.size>0&&[...pin.pairs.values()].some(Boolean),'LOCK_EXPECTED')
+      if(packet.expected!=null){
+        const test=row(packet.expected)
+        demand(!test.problem&&!resultMap(pin.pairs,test.pairs,new Set()).diffs.length,'LOCK_EXPECTED')
+      }
+    }
+  }
+  const reference=lock?.expected??packet.expected
+  const anchor=reference==null?null:row(reference)
+  demand(!anchor?.problem,'AMBIGUOUS_REFERENCE')
+  const expected=anchor?.pairs
+  const required=new Set(spec.require),protect=new Set(spec.protect)
+  object(packet.observed,kinds,'OBSERVED')
+  const stages=[]
+  for(const key of kinds){
+    if(!required.has(key)&&!own(packet.observed,key))continue
+    const current=packet.observed[key]
+    let evidence={key,status:'UNKNOWN',code:'MISSING_STAGE',diffs:[],rowTvPercent:null}
+    if(current!=null){
+      const {pairs,problem,uid}=row(current)
+      evidence.uids=current.uids.length
+      evidence.weights=current.weights.length
+      if(problem) Object.assign(evidence,{status:'BLOCK',code:problem,...(uid===undefined?{}:{uid})})
+      else if(!expected?.size||![...expected.values()].some(Boolean)){
+        evidence.code='MISSING_REFERENCE'
+        const absent=[...protect].filter(u=>!pairs.get(u))
+        if(absent.length)Object.assign(evidence,{status:'BLOCK',code:'FLOOR',diffs:absent.map(uid=>({uid,expected:null,observed:pairs.get(uid)??null,code:'FLOOR'}))})
+      }
+      else {
+        const diff=resultMap(expected,pairs,protect)
+        const code=diff.diffs.some(x=>x.code==='FLOOR')?'FLOOR':diff.diffs.length?'MISMATCH':'MATCH'
+        if(code==='MISMATCH')evidence.assignment=compareOwners(expected,pairs)
+        Object.assign(evidence,diff,{status:code==='MATCH'?'PASS':'BLOCK',code})
+      }
+    }
+    stages.push(evidence)
+  }
+  let update
+  if(required.has('chain')||own(packet.observed,'chain')){
+    // A chain comparison must be explicitly pinned to a validator and finalized block.
+    demand(own(context,'validatorUid')&&own(context,'hash')&&!/^0x0+$/.test(context.hash)&&context.netuid>0&&context.netuid<4096&&context.mechid<16&&['finney','test'].includes(context.network),'CHAIN_SCOPE')
+    update=updateEvidence(packet,spec.requireUpdateSince)
+  }
+  const first=stages.find(x=>x.status==='BLOCK')??stages.find(x=>x.status==='UNKNOWN')
+    ??(update?.status==='UNKNOWN'?{key:'chain',status:update.status,code:update.code}:null)
+  const status=first?.status??'PASS'
+  return {version:2,status,exitCode:EXIT[status],context,policy:spec,expectedCount:expected?.size??0,
+    first:first?.key??null,code:first?.code??'MATCH',stages,...(update?{update}:{})}
+}
+
+function parseDocument(text) {
+  demand(typeof text==='string'&&new TextEncoder().encode(text).length<=LIMIT,'SIZE')
+  // Duplicate JSON keys can silently substitute a different policy or row.
+  const scan=text.replace(/^\ufeff/,'')
+  const stack=[]
+  for (const token of scan.matchAll(/"(?:\\.|[^"\\])*"\s*:?|[{}[\]]/g)){
+    const t=token[0]
+    if (t==='{'||t==='['){demand(stack.length<24,'DEPTH');stack.push(new Set())}
+    else if(t==='}'||t===']') stack.pop()
+    else if(t.endsWith(':')){
+      let k
+      try {k=JSON.parse(t.slice(0,-1))}catch{throw new Error('JSON')}
+      const keys=stack.at(-1)
+      demand(keys&&!keys.has(k),'DUPLICATE_KEY')
+      keys.add(k)
+    }
+  }
+  // The wire schema contains integers only. Reject decimals before JS can round them.
+  if(/[.eE]/.test(scan.replace(/"(?:\\.|[^"\\])*"/g,'').replace(/true|false/g,'')))throw new Error('NON_INTEGER')
+  try{return JSON.parse(scan)}catch{throw new Error('JSON')}
+}
+function markdown(report) {
+  const {context:c}=report
+  const lines=['## Weightshift 2 · '+report.status,'',
+    c.network+' · SN'+(c.netuid??'–')+' · mechanism '+c.mechid+
+      (own(c,'validatorUid')?' · validator '+c.validatorUid:'')+(own(c,'block')?' · block '+c.block:''),'',
+    '| Output | Status | Reason | UID / value count | UID differences |','|---|---|---|---:|---:|']
+  for(const s of report.stages){
+    const compared=['MATCH','MISMATCH','FLOOR'].includes(s.code)
+    lines.push('| '+[s.key,s.status,s.code,s.uids===undefined?'–':s.uids+' / '+s.weights,compared?s.diffs.length:'–'].join(' | ')+' |')
+  }
+  for(const s of report.stages)if(s.diffs.length){
+    lines.push('','**'+s.key+'** (first 8, u16)','')
+    if(s.assignment?.sameValues)lines.push('Same values, different mapping. Check whether IDs and values were sorted or filtered separately.','')
+    for(const m of s.assignment?.moves.slice(0,3)??[])lines.push('- Weight '+m.value+' · expected UID '+m.expectedUid+' · observed UID '+m.observedUid)
+    if(s.assignment?.ambiguous)lines.push('- Repeated weights have ambiguous owners. See the per-UID differences.')
+    for(const d of s.diffs.slice(0,8))lines.push('- UID '+d.uid+' · '+(d.expected??(d.code==='FLOOR'?'≥1':'∅'))+' → '+(d.observed??'∅')+' · '+d.code)
+  }
+  const update=report.update
+  if(update){
+    lines.push('','### Update evidence · '+update.status,'')
+    if(update.since!==null)lines.push('Required LastUpdate ≥ #'+update.since+' · '+update.code,'')
+    if(update.source==='observation'){
+      lines.push('Observation file checked for structure and scope. This report performs no network read.','',
+        'LastUpdate #'+update.lastUpdate+' · age at #'+c.block+' = '+update.ageBlocks+' blocks · commit-reveal '+
+        (update.commitReveal?'on':'off')+' · '+update.pendingCommitBlocks.length+' pending commits','')
+    }
+    lines.push(update.limitation)
+  }
+  lines.push('',(update?'Supplied evidence only. ':'Supplied row comparison only. ')+
+    'This does not prove submission, settlement or payment.')
+  return lines.join('\n')+'\n'
+}
+
+/* Fixed v1 protocol. Synthetic data only. No dependency on the gate for the answer key. */
+const trialVersion='weightshift-pilot-1'
+const capMs=90000
+const checkTrial=(condition,message)=>{ if(!condition)throw Error(message) }
+function trialSchedule(code) {
+  checkTrial(typeof code==='string'&&/^[ABCD]-[0-9]{6}$/.test(code),'Use the assigned code, e.g. A-123456.')
+  const g='ABCD'.indexOf(code[0])
+  // Each pair has different UIDs and numbers. Vary order and arm independently.
+  const order=[0,1,2,3,1,3,0,2]
+  const initial=[false,true,true,false]
+  return order.map((pair,i)=>{
+    const second=i>=4
+    const side=Number(second)^(g>>1)^[0,1,0,1][pair]
+    const assisted=Boolean(Number(initial[pair])^Number(second)^(g&1))
+    return {id:2*pair+side,assisted}
+  })
+}
+function trialCase(id){
+  checkTrial(Number.isInteger(id)&&id>=0&&id<=8,'Unknown case')
+  // The unscored warm-up has a different width. All eight scored rows have 24 pairs.
+  const n=id===8?6:24, pair=Math.floor(id/2)
+  const uids=Array.from({length:n},(_,i)=>i*9+1+(id*3+i*7)%8)
+  const weights=uids.map((_,i)=>i===0?65535:((i*1937+id*1301)%31000)+172)
+  const at=pair===1?13+(id%2):Math.min(n-2,6+id%2)
+  weights[pair===1?at:Math.min(n-1,14)]=1
+  const expected={uids,weights}
+  const gateCopy=()=>({uids:uids.slice(),weights:weights.slice()})
+  const observed={gateway:gateCopy(),sdk:gateCopy()}
+  const target=id%2?'sdk':'gateway'
+  const rowToChange=observed[target]
+  const answer={stage:target,uid:null,code:'MATCH'}
+  if(pair===0||pair===4){
+    const other=n-1
+    ;[rowToChange.weights[at],rowToChange.weights[other]]=[rowToChange.weights[other],rowToChange.weights[at]]
+    Object.assign(answer,{code:'MISMATCH',uid:uids[at]})
+  }else if(pair===1){
+    rowToChange.uids.splice(at,1)
+    rowToChange.weights.splice(at,1)
+    Object.assign(answer,{code:'FLOOR',uid:uids[at]})
+  }else if(pair===2){
+    rowToChange.uids.reverse()
+    rowToChange.weights.reverse()
+    answer.stage='none'
+  }else{
+    delete observed[target]
+    answer.code='MISSING_STAGE'
+  }
+  const packet={version:2,context:{network:'local',netuid:71,mechid:0},
+    policy:{require:['gateway','sdk'],protect:[uids[weights.indexOf(1)]]},expected,observed}
+  return {packet,answer}
+}
+function trialClock(mono,wall){
+  // Keep elapsed time when the device sleeps. Flag large clock divergence for exclusion.
+  const ms=Math.max(1,Math.round(Math.max(mono,wall)))
+  return {elapsed:Math.min(ms,capMs),timeout:ms>=capMs,clock:Math.abs(wall-mono)>1500}
+}
+function exactFields(o,names){
+  const fields=names.split(' ')
+  checkTrial(o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===fields.length&&fields.every(k=>Object.hasOwn(o,k)),'Invalid fields')
+}
+// A valid choice of the wrong stage is still an answer. Never use the answer key to filter mistakes.
+function validTrialAnswer({stage,code,uid}){
+  if(!['none','gateway','sdk'].includes(stage))return false
+  if(['FLOOR','MISMATCH'].includes(code))return Number.isInteger(uid)&&uid>=0&&uid<=65535
+  return ['MATCH','MISSING_STAGE'].includes(code)&&uid===null
+}
+function reviewTrial(session){
+  exactFields(session,'version code practice setupSeconds rows')
+  checkTrial(session.version===trialVersion&&typeof session.practice==='boolean','Wrong protocol')
+  const schedule=trialSchedule(session.code)
+  checkTrial(Number.isInteger(session.setupSeconds)&&session.setupSeconds>=0&&session.setupSeconds<=86400,'Invalid setup')
+  checkTrial(Array.isArray(session.rows)&&session.rows.length<=8,'Invalid length')
+  return session.rows.map((r,i)=>{
+    exactFields(r,'id assisted response elapsed interrupted clock hidden checked reason')
+    const {id,assisted}=schedule[i]
+    checkTrial(r.id===id&&r.assisted===assisted,'Case order or arm mismatch')
+    checkTrial([r.interrupted,r.clock,r.hidden,r.checked].every(x=>typeof x==='boolean'),'Invalid flag')
+    checkTrial(Number.isInteger(r.elapsed)&&r.elapsed>=1&&r.elapsed<=capMs,'Bad timer')
+    checkTrial(['answer','skip','timeout'].includes(r.reason)&&(r.reason==='timeout')===(r.elapsed===capMs),'Bad stop')
+    const ans=trialCase(id).answer
+    const a=r.response
+    let correct=false
+    if(r.reason==='answer'){
+      exactFields(a,'stage code uid')
+      checkTrial(validTrialAnswer(a),'Invalid answer')
+      correct=ans.code===a.code&&ans.stage===a.stage&&ans.uid===a.uid
+    }else checkTrial(a===null,'Unexpected response')
+    return {...r,correct,clean:ans.code==='MATCH',pair:Math.floor(id/2)}
+  })
+}
+function trialMedian(a){
+  if(!a.length)return null
+  const sorted=[...a].sort((x,y)=>x-y)
+  return (sorted[Math.floor((a.length-1)/2)]+sorted[Math.floor(a.length/2)])/2
+}
+function trialComparison(primary,capped){
+  if(primary===null||capped===null){
+    const missing=primary===null&&capped===null?'Neither analysis has enough eligible data.':
+      primary===null?'The primary analysis lacks enough eligible data.':'The sensitivity analysis lacks four stable pairs per session.'
+    return {comparison:'insufficient',interpretation:missing+' No time-saving conclusion is available.'}
+  }
+  if(Math.sign(primary)!==Math.sign(capped))return {comparison:'divergent',
+    interpretation:'The two medians disagree in direction. Withhold any time-saving claim.'}
+  return {comparison:'descriptive',
+    interpretation:'These medians describe this sample only. They cannot establish a general time saving.'}
+}
+function summarizeTrial(session){
+  const rows=reviewTrial(session)
+  const stats=assisted=>{
+    const arm=rows.filter(r=>r.assisted===assisted)
+    return {n:arm.length,correct:arm.filter(r=>r.correct).length,
+      clean:arm.filter(r=>r.clean).length, falseBlocks:arm.filter(r=>r.clean&&['FLOOR','MISMATCH'].includes(r.response?.code)).length,
+      wrong:arm.filter(r=>!r.correct&&r.reason==='answer').length,
+      skip:arm.filter(r=>r.reason==='skip').length,timeout:arm.filter(r=>r.reason==='timeout').length,
+      noUsualCheck:arm.filter(r=>!r.checked).length,hidden:arm.filter(r=>r.hidden).length,
+      interrupted:arm.filter(r=>r.interrupted||r.clock).length}
+  }
+  const pairs=[0,1,2,3].map(pair=>{
+    const match=rows.filter(r=>r.pair===pair)
+    const a=match.find(r=>!r.assisted),b=match.find(r=>r.assisted)
+    const complete=!!(a&&b)
+    const stable=complete&&match.every(r=>!r.clock&&!r.interrupted)
+    const both=stable&&match.every(r=>r.correct&&r.checked)
+    const penalty=r=>r.correct&&r.checked?r.elapsed:capMs
+    return {pair,complete,stable,baselineMs:a?.elapsed??null,assistedMs:b?.elapsed??null,
+      savedMs:both?a.elapsed-b.elapsed:null,
+      cappedDeltaMs:stable?penalty(a)-penalty(b):null}
+  })
+  const median=k=>trialMedian(pairs.flatMap(x=>x[k]===null?[]:[x[k]]))
+  const complete=rows.length===8, validPairs=pairs.filter(x=>x.savedMs!==null).length
+  const stablePairs=pairs.filter(x=>x.stable).length
+  const eligible=complete&&!session.practice
+  return {complete,setupSeconds:session.setupSeconds,baseline:stats(false),assisted:stats(true),pairs,
+    validPairs,stablePairs,medianSavedMs:eligible&&validPairs>=3?median('savedMs'):null,
+    medianCappedDeltaMs:eligible&&stablePairs===4?median('cappedDeltaMs'):null}
+}
+
+const $=id=>document.getElementById(id)
+const html=markup=>{$('root').innerHTML=markup; window.scrollTo(0,0)}
+const button=(id,label,cls='primary')=>`<button type="button" class="${cls}" id="${id}">${label}</button>`
+const on=(id,fn)=>$(id).onclick=fn
+const save=(name,data)=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}))
+  const a=document.createElement('a')
+  a.href=url;a.download=name;a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),5000)
+}
+let session,sequence,ticking=false,hidden=false,handle
+const packetExample=trialCase(8).packet
+function intro(){
+  html(`<div class="hero"><div>
+  <p class="tag">VALIDATOR ENGINEERING &nbsp; / &nbsp; PRIVATE PILOT</p>
+  <h1>How long does a weight check take?</h1>
+  <p class="lead">Try your usual check on eight synthetic submissions. Half include a Weightshift report. Find the first affected output and the lowest affected UID.</p>
+  <div class="facts"><span>8 reviews</span><span>90 s each</span><span>Works offline</span></div>
+  <h2>Before you start</h2>
+  <p>Load the sample into your existing test or diagnostic script. Use the same check in both conditions. Each packet supplies an approved reference, a gateway row and an SDK row, unless a required output is missing.</p>
+  <p>Use the warm-up for setup. Measure setup time separately. Use Practice if you do not have your own check.</p>
+  ${button('sample','Download sample JSON','quiet')}
+  </div><section class="box">
+  <h2>Review session</h2>
+  <p>The practice mode is open to everyone. An assigned code is only for an invited maintainer with a prepared check.</p>
+  <label for="invite">Assigned code (optional)</label>
+  <input id="invite" placeholder="Leave blank for practice" maxlength="8" autocomplete="off">
+  <label for="setup">Setup time in seconds</label>
+  <input id="setup" type="number" min="0" max="86400" step="1" placeholder="Required for invited sessions">
+  <p class="note">The page saves nothing automatically. The optional local export includes your study code, responses, elapsed time, tab visibility and self-reported use of your check. No wallet, names, files or scores are collected. Close the page to leave.</p>
+  <label class="check"><input id="consent" type="checkbox"> I choose to take part. I can stop at any time.</label>
+  <p class="warn" role="alert" id="err"></p>${button('begin','Open untimed warm-up →')}
+  </section></div>`)
+  on('sample',()=>save('sample.json',packetExample))
+  on('begin',()=>{
+    const assigned=$('invite').value.trim().toUpperCase(), code=assigned||'A-000000'
+    const setup=$('setup').value
+    try{
+      sequence=trialSchedule(code)
+      if(assigned&&setup===''||!$('setup').validity.valid)throw Error('Enter setup time from 0 to 86400 seconds.')
+      if(!$('consent').checked)throw Error('Review the local data notice before starting.')
+      session={code,practice:!assigned,version:trialVersion,setupSeconds:Number(setup),rows:[]}
+      showCase(true)
+    }catch(e){$('err').textContent=e.message}
+  })
+}
+function badge(warm=false){
+  return warm?'Untimed warm-up':(session.practice?'Practice':'Private pilot')+' · '+(session.rows.length+1)+' / 8'
+}
+function ready(){
+  if(session.rows.length===8)return finish()
+  const aid=sequence[session.rows.length].assisted
+  html(`<div class="short box"><p class="tag">${badge()}</p>
+    <h1>${aid?'Your check + report':'Your usual check'}</h1>
+    <p>Use your prepared check${aid?' alongside the Weightshift report':''}. Switching windows keeps the timer running. No feedback is shown until the end.</p>
+    <p>Submit one answer within 90 seconds. If you get interrupted, flag the review. You can stop between reviews.</p>
+    <div class="actions">${button('go','Start timed review →')} ${button('stop','Finish early','quiet')}</div></div>`)
+  on('go',()=>showCase(false));on('stop',finish)
+}
+function showCase(warm){
+  const {id,assisted}=warm?{id:8,assisted:true}:sequence[session.rows.length]
+  const {packet,answer}=trialCase(id)
+  const panel=(name,row)=>`<div class="row"><b>${name}</b><div class="grid">${row?row.uids.map((u,i)=>`<span>${u} → ${row.weights[i]}</span>`).join(''):'Output unavailable'}</div></div>`
+  const result=assisted?markdown(verify(packet)):''
+  html(`<div class="head"><div><p class="tag">${badge(warm)}</p><h2>${assisted?'Your check + report':'Your usual check'}</h2></div>
+    <div class="actions">${button('packet','Get case JSON','quiet')} <strong id="clock">${warm?'No timer':'90 s'}</strong></div></div>
+  <div class="study"><div>
+  <p class="task">Each UID must keep its approved integer. Pair order is free. Both outputs are required. UID <b>${packet.policy.protect[0]}</b> must stay positive.</p>
+  ${assisted?'<div class="report"><b>Weightshift report</b><pre id="report"></pre></div>':''}
+  ${panel('Approved · UID → u16',packet.expected)}
+  ${panel('Gateway',packet.observed.gateway)}
+  ${panel('SDK',packet.observed.sdk)}
+  </div><section class="box form">
+  <h2>Record a diagnosis</h2>
+  <label for="code">What happened?</label>
+  <select id="code"><option value="">Choose a result</option><option value="MATCH">All pairs match</option><option value="MISMATCH">Wrong recipient or value</option><option value="FLOOR">Protected positive vote missing</option><option value="MISSING_STAGE">Required output missing</option></select>
+  <label for="stage">First affected output</label>
+  <select id="stage"><option value="">Choose an output</option><option value="none">None</option><option value="gateway">Gateway</option><option value="sdk">SDK</option></select>
+  <label for="uid">Lowest affected UID</label><input id="uid" type="number" min="0" max="65535" step="1" placeholder="Blank for match or missing output">
+  <label class="check"><input id="used" type="checkbox"> I used my existing check on this case.</label>
+  <label class="check"><input id="pause" type="checkbox"> I was interrupted.</label>
+  <p id="err" role="alert" class="warn"></p>
+  <div class="actions">${button('submit',warm?'Check warm-up':'Lock answer')} ${button('skip',warm?'Show example':'Skip','quiet')}</div>
+  <p class="note">${warm?'The example is outside the scored set. Try downloading the packet and running your usual test.':'The clock includes downloading the case, running your check and entering the answer.'}</p>
+  </section></div>`)
+  if(assisted)$('report').textContent=result
+  on('packet',()=>save(warm?'sample.json':'case-'+(session.rows.length+1)+'.json',packet))
+  let mono=performance.now(),wall=Date.now(),done=false
+  hidden=document.hidden
+  const elapsed=()=>trialClock(performance.now()-mono,Date.now()-wall)
+  function lock(reason){
+    if(done)return
+    const timing=elapsed()
+    if(!warm&&timing.timeout)reason='timeout'
+    const code=$('code').value,stage=$('stage').value,uid=$('uid').value
+    const response=reason==='answer'?{stage,code,uid:uid===''?null:Number(uid)}:null
+    if(response&&(!$('uid').validity.valid||!validTrialAnswer(response))){
+      $('err').textContent='Choose both fields. Enter an integer UID only for a wrong pair or a missing protected vote.'
+      return
+    }
+    done=true;ticking=false;clearInterval(handle)
+    if(warm){
+      const correct=response&&Object.keys(answer).every(k=>response[k]===answer[k])
+      html(`<section class="short box"><p class="tag">WARM-UP</p><h1>${correct?'Correct.':'Review the example.'}</h1>
+        <p>Two gateway weights changed owners. Select “Wrong recipient or value”, choose “Gateway” and enter the lower affected UID, ${answer.uid}. For a clean row choose “None” and leave the UID blank. For missing output name the absent stage and leave the UID blank.</p>
+        <p>Record setup time separately, including any adapter work. The next eight reviews are timed.</p>
+        <label for="total">Total setup seconds</label><input type="number" id="total" min="0" max="86400" step="1" value="${session.setupSeconds}" required>
+        <p class="actions">${button('continue','Continue →')} ${button('again','Retry example','quiet')}</p></section>`)
+      on('continue',()=>{if($('total').reportValidity()){session.setupSeconds=Number($('total').value);ready()}})
+      on('again',()=>showCase(true));return
+    }
+    session.rows.push({id,assisted,response,reason,elapsed:timing.elapsed,clock:timing.clock,hidden,
+      checked:$('used').checked,interrupted:$('pause').checked})
+    ready()
+  }
+  on('submit',()=>lock('answer'));on('skip',()=>lock('skip'))
+  if(!warm){
+    ticking=true
+    handle=setInterval(()=>{
+      const t=elapsed()
+      $('clock').textContent=Math.ceil((capMs-t.elapsed)/1000)+' s'
+      if(t.timeout)lock('timeout')
+    },100)
+  }
+}
+document.addEventListener('visibilitychange',()=>{if(ticking&&document.hidden)hidden=true})
+function finish(){
+  const summary=summarizeTrial(session)
+  const score=a=>a.correct+' / '+a.n
+  const delta=ms=>ms===null?'—':(ms>0?'+':'')+(ms/1000)+' s'
+  const {medianSavedMs,medianCappedDeltaMs}=summary
+  const note=session.practice?'Practice is excluded from both analyses.':
+    !summary.complete?'This session is incomplete. Both medians require all eight reviews.':
+    trialComparison(medianSavedMs,medianCappedDeltaMs).interpretation
+  html(`<section class="short box"><p class="tag">${session.practice?'PRACTICE · EXCLUDED':'PRIVATE RESULT'} · ${session.rows.length}/8</p><h1>Session closed</h1>
+    <div class="metrics"><span>Correct · usual check<b>${score(summary.baseline)}</b></span><span>Correct · with report<b>${score(summary.assisted)}</b></span></div>
+    <h2>Paired time differences</h2>
+    <p>Usual check minus report-assisted time. Positive values mean the assisted review took less time.</p>
+    <div class="comparison">
+      <div>Primary median<b id="primary">${delta(medianSavedMs)}</b><small>${summary.validPairs} / 4 usable pairs</small></div>
+      <div>Capped median<b id="sensitivity">${delta(medianCappedDeltaMs)}</b><small>${summary.stablePairs} / 4 stable pairs</small></div>
+    </div>
+    <p id="interpretation">${note}</p>
+    <p class="note">Stable pairs have no interruption or clock anomaly. The primary median needs at least three stable pairs with correct answers and the usual check used on both sides. The capped median needs all four stable pairs. It assigns 90 seconds to each incorrect, skipped, unchecked or timed-out review.</p>
+    <p class="note">This result is local. The study lead must separately confirm role, usual check and permission before analysis. Close the page to discard it.</p>
+    <div class="actions">${button('download','Save local record')} ${button('inspect','View record','quiet')}</div>
+    <pre id="record" hidden></pre></section>`)
+  on('download',()=>save((session.practice?'practice-':'return-')+session.code+'.json',session))
+  on('inspect',()=>{const pre=$('record');pre.textContent=JSON.stringify(session,null,2);pre.hidden=!pre.hidden})
+}
+intro()
+
+</script></body></html>

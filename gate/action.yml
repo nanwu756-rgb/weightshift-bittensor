@@ -1,0 +1,33 @@
+name: Weightshift 2
+description: Compare an independent validator reference with actual UID and u16 outputs.
+inputs:
+  packet:
+    required: true
+    description: Workspace-relative path to the v2 evidence packet.
+  lock:
+    required: true
+    description: Workspace-relative path to a trusted context and policy.
+  observation:
+    required: false
+    default: ''
+    description: Workspace-relative path to a raw Finney observation to bind before comparison.
+outputs:
+  reason:
+    description: Machine-readable result code, e.g. MATCH or PENDING_COMMITS.
+    value: ${{ steps.report.outputs.reason }}
+  status:
+    description: PASS, BLOCK, ERROR or UNKNOWN.
+    value: ${{ steps.report.outputs.status }}
+  exit-code:
+    description: 0, 1, 2 or 3 respectively.
+    value: ${{ steps.report.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - id: report
+      shell: bash
+      env:
+        WS_PACKET: ${{ inputs.packet }}
+        WS_LOCK: ${{ inputs.lock }}
+        WS_OBSERVATION: ${{ inputs.observation }}
+      run: node "$GITHUB_ACTION_PATH/../gate.mjs" --action

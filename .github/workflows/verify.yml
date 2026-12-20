@@ -1,0 +1,158 @@
+name: Verify Weightshift
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Test the model, planner and CLI
+        run: node --test tests/*.test.mjs
+      - name: Test capture and SDK adapters without a network
+        run: python3 -B -m unittest discover -s tests -p 'test_*.py'
+      - name: Rebuild upstream patches and replay observed SN51 changes
+        run: |
+          node tools/cases.mjs
+          node tools/audit.mjs
+          python3 -B tools/history.py --out historical.json
+          status=0
+          node cli.mjs orders fixtures/history-51-9748856.json --candidate historical.json --format md >> "$GITHUB_STEP_SUMMARY" || status=$?
+          test "$status" -eq 1
+      - name: Reproduce three historical regressions, controls and review packets
+        shell: bash
+        run: |
+          python3 -B tools/upstream_lead.py
+          python3 -B tools/upstream_floor.py
+          node tools/packets.mjs
+          node tools/judge.mjs
+          node tools/trial-results.mjs
+          node tools/regression.mjs
+          node gate.mjs fixtures/gate/sn51-baseline.json --observation fixtures/observations/sn51-m0.json >> "$GITHUB_STEP_SUMMARY"
+          for rev in before partial fixed; do
+            rc=0
+            node gate.mjs "fixtures/gate/leadpoet-$rev.json" --lock fixtures/gate/leadpoet-lock.json >> "$GITHUB_STEP_SUMMARY" || rc=$?
+            if [ "$rev" = fixed ]; then test "$rc" = 0; else test "$rc" = 1; fi
+          done
+      - name: Check the offline build
+        run: |
+          node build.mjs
+          git diff --exit-code -- index.html lab.html trial.html
+      - name: Verify a failing case and its passing witness
+        shell: bash
+        run: |
+          node examples/mixed.mjs
+          status=0
+          node cli.mjs check fixtures/mixed.case.json --format md >> "$GITHUB_STEP_SUMMARY" || status=$?
+          test "$status" -eq 1
+          node cli.mjs plan fixtures/mixed.case.json --bundle reviewed.json
+          node cli.mjs check reviewed.json --format md >> "$GITHUB_STEP_SUMMARY"
+
+  browser:
+    name: Offline browser and export parity
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install the test-only browser driver
+        run: npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - name: Exercise the single-file product with hosted Chrome
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          node tests/browser.mjs
+          node tests/browser-gate.mjs
+          node tests/browser-trial.mjs
+
+  composite:
+    name: Local action on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Validate the v2 composite action with a separately pinned reference
+        uses: ./gate
+        id: verified
+        with:
+          packet: fixtures/gate/leadpoet-fixed.json
+          lock: fixtures/gate/leadpoet-lock.json
+      - name: Assert the v2 gate output
+        shell: bash
+        env:
+          GATE: ${{ steps.verified.outputs.status }}-${{ steps.verified.outputs.exit-code }}
+        run: test "$GATE" = PASS-0
+      - name: Exercise update evidence on an archived SN93 observation
+        id: pending
+        uses: ./gate
+        continue-on-error: true
+        with:
+          packet: fixtures/gate/finney-baseline.json
+          lock: fixtures/gate/sn93-update-lock.json
+          observation: fixtures/observations/sn93-m1.json
+      - name: Require the exact pending-commit verdict
+        shell: bash
+        env:
+          RESULT: ${{ steps.pending.outcome }}-${{ steps.pending.outputs.status }}-${{ steps.pending.outputs.exit-code }}-${{ steps.pending.outputs.reason }}
+        run: test "$RESULT" = failure-UNKNOWN-3-PENDING_COMMITS
+      - name: Save a case with its own passing order
+        run: node cli.mjs plan fixtures/mixed.case.json --bundle reviewed.json
+      - name: Expect a block when workflow defaults override the saved order
+        id: blocked
+        continue-on-error: true
+        uses: ./
+        with:
+          snapshot: reviewed.json
+      - name: Expect an input error for a snapshot without a patch
+        id: invalid
+        continue-on-error: true
+        uses: ./
+        with:
+          snapshot: fixtures/sn64.json
+      - name: Verify a passing policy with explicit thresholds
+        id: accepted
+        uses: ./
+        with:
+          snapshot: fixtures/mixed.case.json
+          order: uid
+          moved: '6'
+      - name: Expect the same limits to block when every order must pass
+        id: permutations
+        continue-on-error: true
+        uses: ./
+        with:
+          snapshot: fixtures/mixed.case.json
+          policy: all
+          order: uid
+          moved: '6'
+      - name: Distinguish expected negative controls from runner failures
+        if: always()
+        shell: bash
+        env:
+          BLOCKED: ${{ steps.blocked.outcome }}-${{ steps.blocked.outputs.status }}-${{ steps.blocked.outputs.exit-code }}
+          INVALID: ${{ steps.invalid.outcome }}-${{ steps.invalid.outputs.status }}-${{ steps.invalid.outputs.exit-code }}
+          ACCEPTED: ${{ steps.accepted.outcome }}-${{ steps.accepted.outputs.status }}-${{ steps.accepted.outputs.exit-code }}
+          PERMUTATIONS: ${{ steps.permutations.outcome }}-${{ steps.permutations.outputs.status }}-${{ steps.permutations.outputs.exit-code }}
+        run: |
+          test "$BLOCKED" = failure-BLOCK-1
+          test "$INVALID" = failure-ERROR-2
+          test "$ACCEPTED" = success-PASS-0
+          test "$PERMUTATIONS" = failure-BLOCK-1

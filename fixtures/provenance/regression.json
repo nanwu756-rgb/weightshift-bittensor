@@ -1,0 +1,210 @@
+{
+  "epochs": 12,
+  "origin": "Constructed probes on published Finney rows",
+  "total": {
+    "control": {
+      "n": 134,
+      "legacyPass": 134,
+      "pass": 134,
+      "block": 0,
+      "unknown": 0
+    },
+    "filtered": {
+      "n": 134,
+      "legacyPass": 133,
+      "pass": 134,
+      "block": 0,
+      "unknown": 0
+    },
+    "shifted": {
+      "n": 134,
+      "legacyPass": 119,
+      "pass": 0,
+      "block": 134,
+      "unknown": 0
+    },
+    "swap": {
+      "n": 134,
+      "legacyPass": 106,
+      "pass": 0,
+      "block": 134,
+      "unknown": 0
+    },
+    "reordered": {
+      "n": 134,
+      "legacyPass": 133,
+      "pass": 134,
+      "block": 0,
+      "unknown": 0
+    },
+    "length": {
+      "n": 134,
+      "legacyPass": null,
+      "pass": 0,
+      "block": 134,
+      "unknown": 0
+    },
+    "missing": {
+      "n": 134,
+      "legacyPass": null,
+      "pass": 0,
+      "block": 0,
+      "unknown": 134
+    }
+  },
+  "subnets": {
+    "8": {
+      "control": {
+        "n": 48,
+        "legacyPass": 48,
+        "pass": 48,
+        "block": 0,
+        "unknown": 0
+      },
+      "filtered": {
+        "n": 48,
+        "legacyPass": 48,
+        "pass": 48,
+        "block": 0,
+        "unknown": 0
+      },
+      "shifted": {
+        "n": 48,
+        "legacyPass": 48,
+        "pass": 0,
+        "block": 48,
+        "unknown": 0
+      },
+      "swap": {
+        "n": 48,
+        "legacyPass": 39,
+        "pass": 0,
+        "block": 48,
+        "unknown": 0
+      },
+      "reordered": {
+        "n": 48,
+        "legacyPass": 48,
+        "pass": 48,
+        "block": 0,
+        "unknown": 0
+      },
+      "length": {
+        "n": 48,
+        "legacyPass": null,
+        "pass": 0,
+        "block": 48,
+        "unknown": 0
+      },
+      "missing": {
+        "n": 48,
+        "legacyPass": null,
+        "pass": 0,
+        "block": 0,
+        "unknown": 48
+      }
+    },
+    "51": {
+      "control": {
+        "n": 33,
+        "legacyPass": 33,
+        "pass": 33,
+        "block": 0,
+        "unknown": 0
+      },
+      "filtered": {
+        "n": 33,
+        "legacyPass": 32,
+        "pass": 33,
+        "block": 0,
+        "unknown": 0
+      },
+      "shifted": {
+        "n": 33,
+        "legacyPass": 29,
+        "pass": 0,
+        "block": 33,
+        "unknown": 0
+      },
+      "swap": {
+        "n": 33,
+        "legacyPass": 26,
+        "pass": 0,
+        "block": 33,
+        "unknown": 0
+      },
+      "reordered": {
+        "n": 33,
+        "legacyPass": 32,
+        "pass": 33,
+        "block": 0,
+        "unknown": 0
+      },
+      "length": {
+        "n": 33,
+        "legacyPass": null,
+        "pass": 0,
+        "block": 33,
+        "unknown": 0
+      },
+      "missing": {
+        "n": 33,
+        "legacyPass": null,
+        "pass": 0,
+        "block": 0,
+        "unknown": 33
+      }
+    },
+    "64": {
+      "control": {
+        "n": 53,
+        "legacyPass": 53,
+        "pass": 53,
+        "block": 0,
+        "unknown": 0
+      },
+      "filtered": {
+        "n": 53,
+        "legacyPass": 53,
+        "pass": 53,
+        "block": 0,
+        "unknown": 0
+      },
+      "shifted": {
+        "n": 53,
+        "legacyPass": 42,
+        "pass": 0,
+        "block": 53,
+        "unknown": 0
+      },
+      "swap": {
+        "n": 53,
+        "legacyPass": 41,
+        "pass": 0,
+        "block": 53,
+        "unknown": 0
+      },
+      "reordered": {
+        "n": 53,
+        "legacyPass": 53,
+        "pass": 53,
+        "block": 0,
+        "unknown": 0
+      },
+      "length": {
+        "n": 53,
+        "legacyPass": null,
+        "pass": 0,
+        "block": 53,
+        "unknown": 0
+      },
+      "missing": {
+        "n": 53,
+        "legacyPass": null,
+        "pass": 0,
+        "block": 0,
+        "unknown": 53
+      }
+    }
+  }
+}

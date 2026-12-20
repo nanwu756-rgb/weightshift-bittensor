@@ -1,0 +1,13 @@
+.media/
+__pycache__/
+*.pyc
+node_modules/
+local/
+.venv/
+patch.json
+case.json
+report.json
+# Keep all private pilot material outside any distributable.
+roster.json
+practice-*.json
+return-*.json

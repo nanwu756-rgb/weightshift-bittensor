@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "context": {
+    "network": "local",
+    "netuid": 71,
+    "mechid": 0,
+    "validatorUid": 7
+  },
+  "policy": {
+    "require": [
+      "gateway",
+      "sdk"
+    ],
+    "protect": []
+  },
+  "expected": {
+    "uids": [
+      5,
+      42,
+      61,
+      89
+    ],
+    "weights": [
+      65535,
+      61439,
+      24576,
+      12288
+    ]
+  },
+  "observed": {
+    "gateway": {
+      "uids": [
+        5,
+        42,
+        61,
+        89
+      ],
+      "weights": [
+        65535,
+        61439,
+        24576,
+        12288
+      ]
+    },
+    "sdk": {
+      "uids": [
+        42,
+        5,
+        89,
+        61
+      ],
+      "weights": [
+        61439,
+        65535,
+        12288,
+        24576
+      ]
+    }
+  }
+}

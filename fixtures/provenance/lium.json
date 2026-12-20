@@ -1,0 +1,91 @@
+{
+  "project": "Lium",
+  "netuid": 51,
+  "source": "https://github.com/Datura-ai/lium-io/commit/9d6e15d6ff6e2a5eb0bf3a4497668581a6aabdf1",
+  "evidence": "Pinned upstream conversion on a constructed regression input",
+  "path": "neurons/validators/src/clients/subtensor_client.py",
+  "policy": "positive floor after SDK processing, maximum 65535",
+  "legacySdk": {
+    "version": "9.10.1",
+    "revision": "955efa9dc819f5c39cd45685f352bcb693b8e90b",
+    "sha256": "78af9cccb05abc8775a89853176f804cd2d6287b9885418bdc1dfd25151c1ce6"
+  },
+  "runs": [
+    {
+      "id": "before",
+      "revision": "ba2e4d595bbbfd98dabc31df3fd6b9afcee4a2aa",
+      "sha256": "e96ac1ff49c46bf11053cb5e846e722beee87142a522c6361bb1e08aff51dafe",
+      "input": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1e-09
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expected": {
+        "uids": [
+          1,
+          2
+        ],
+        "weights": [
+          65535,
+          1
+        ]
+      },
+      "actual": {
+        "uids": [
+          1
+        ],
+        "weights": [
+          65535
+        ]
+      }
+    },
+    {
+      "id": "fixed",
+      "revision": "9d6e15d6ff6e2a5eb0bf3a4497668581a6aabdf1",
+      "sha256": "2cf7e1ae82d47ef47c305f792b7c83fcd6fa3d5f38e64a3de9e65eb2e9c2926f",
+      "input": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1e-09
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "expected": {
+        "uids": [
+          1,
+          2
+        ],
+        "weights": [
+          65535,
+          1
+        ]
+      },
+      "actual": {
+        "uids": [
+          1,
+          2
+        ],
+        "weights": [
+          65535,
+          1
+        ]
+      }
+    }
+  ]
+}

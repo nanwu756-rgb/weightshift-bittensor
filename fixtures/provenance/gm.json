@@ -1,0 +1,73 @@
+{
+  "project": "GM Validator",
+  "netuid": null,
+  "source": "https://github.com/taostat/gm-validator/commit/ca7ec12bbbbd7b72039e7e47fad9e7bb1e7254c1",
+  "evidence": "Pinned upstream conversion on a constructed regression input",
+  "path": "validator/src/gm_validator/alpha_economics.py",
+  "policy": "positive floor funded from the burn remainder",
+  "testnet": true,
+  "burnUid": 99,
+  "share": "0.000064/2415",
+  "runs": [
+    {
+      "id": "before",
+      "revision": "3e858d2bd956c065d9ee7eb06ad702761c5c7f33",
+      "sha256": "be93caad9f0f7f3476ff684657cbcd081efb9e9d301dd813e5ad25411346e0f4",
+      "input": [
+        [
+          7,
+          2.650103519668737e-08
+        ]
+      ],
+      "expected": {
+        "uids": [
+          7,
+          99
+        ],
+        "weights": [
+          1,
+          65534
+        ]
+      },
+      "actual": {
+        "uids": [
+          99
+        ],
+        "weights": [
+          65535
+        ]
+      }
+    },
+    {
+      "id": "fixed",
+      "revision": "ca7ec12bbbbd7b72039e7e47fad9e7bb1e7254c1",
+      "sha256": "177e46f7dfe81d72f7d94242ace73e44d7c37146c49e83a8fa673649d4cc6d09",
+      "input": [
+        [
+          7,
+          2.650103519668737e-08
+        ]
+      ],
+      "expected": {
+        "uids": [
+          7,
+          99
+        ],
+        "weights": [
+          1,
+          65534
+        ]
+      },
+      "actual": {
+        "uids": [
+          7,
+          99
+        ],
+        "weights": [
+          1,
+          65534
+        ]
+      }
+    }
+  ]
+}

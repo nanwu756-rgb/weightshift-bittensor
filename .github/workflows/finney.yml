@@ -1,6 +1,10 @@
 name: Verify public Finney settlement
 on:
   workflow_dispatch:
+  push:
+    branches: [codex/weightshift]
+    paths:
+      - '.github/workflows/finney.yml'
 permissions:
   contents: read
 jobs:

@@ -14,7 +14,7 @@ Start with **Leadpoet**. Compare the original, first patch and fixed version. Sw
 
 **Try two counterexamples.** In [Reference test](index.html#en-reference) the same 91 pairs pass when both sides share a mistake. Choose **Use reviewed lock** to reveal the swap between UIDs 1 and 7. Restore both pairs and check the same reference again. This is a [controlled replay](docs/trial-blockmachine.md). On [Finney evidence](index.html#en-proof) require an update since block 9,757,051. The public row matches, but four pending commitments keep the result unknown. [Reproduce both decisions](docs/integrity.md).
 
-**Review in one command** with Node 22+ from the project root. Run `node tools/judge.mjs` to verify the bundled outcomes, see the actual UID changes and replay 938 probes. This reads stored evidence offline. For fresh SDK outputs, see the [capture recipe](docs/capture-v11.md). For live checks, see [the two workflows](docs/ci.md).
+**Review in one command** with Node 22+ from the project root. Run `node tools/judge.mjs` to verify the bundled outcomes, see the actual UID changes and replay 938 probes. This reads stored evidence offline. For fresh SDK outputs, see the [capture recipe](docs/capture-v11.md). [Run the Finney workflow](docs/ci.md) manually to check public archives and SDK outputs. It also runs when its own workflow file changes on the release branch.
 
 ![Leadpoet weight review](demo/preview.png)
 
